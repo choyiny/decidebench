@@ -8,7 +8,7 @@ GPU_SSH=${GPU_SSH:-$(grep '^GPU_SSH=' .env | cut -d= -f2-)}
 IMAGE=$(grep '^GPU_IMAGE=' .env | cut -d= -f2- || true); IMAGE=${IMAGE:-vllm-node-tf5:latest}
 MEM=$(grep '^GPU_MEM_UTIL=' .env | cut -d= -f2- || true)
 group=${1:?usage: run.sh setup|<group>}
-remote() { ssh -o BatchMode=yes "$GPU_SSH" "$@"; }
+remote() { ssh -o BatchMode=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=10 "$GPU_SSH" "$@"; }
 
 remote "mkdir -p ~/decidebench-tmp/repo ~/decidebench-tmp/hf-cache"
 rsync -a --delete --exclude .env --exclude .venv --exclude .superpowers --exclude build ./ "$GPU_SSH:decidebench-tmp/repo/"
