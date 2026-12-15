@@ -201,7 +201,7 @@ class Yev335bSystem(Yev235bSystem):
     and merged into its bf16 layers), behind `yev serve` with a vLLM sidecar."""
 
     label = "yev3-35b-a3b (self-hosted)"
-    endpoint = "yev serve --backend vllm (vLLM 0.35, yev3-35b-a3b on the Qwen4-35B-A3B FP8 base, chat endpoint) on an NVIDIA RTX PRO 6000 Blackwell (CUDA)"
+    endpoint = "yev serve --backend vllm (vLLM nightly f247de7 (vllm-openai:qwen4), yev3-35b-a3b on the Qwen4-35B-A3B FP8 base, chat endpoint) on an NVIDIA RTX PRO 6000 Blackwell (CUDA)"
 
     def __init__(self) -> None:
         super().__init__()
