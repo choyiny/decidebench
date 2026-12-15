@@ -194,3 +194,16 @@ class Yev035bSystem(Yev235bSystem):
         super().__init__()
         self.name = self.model = "yev0-35b-a3b"
         self.url = os.environ.get("YEV0_35B_BASE_URL", "http://127.0.0.1:8786/v1").rstrip("/") + "/chat/completions"
+
+
+class Yev335bSystem(Yev235bSystem):
+    """yev3-35b-a3b: yev2's Stage 1c recipe and data on a Qwen4-35B-A3B base (its FP8 release; the LoRA trained on it
+    and merged into its bf16 layers), behind `yev serve` with a vLLM sidecar."""
+
+    label = "yev3-35b-a3b (self-hosted)"
+    endpoint = "yev serve --backend vllm (vLLM 0.35, yev3-35b-a3b on the Qwen4-35B-A3B FP8 base, chat endpoint) on an NVIDIA RTX PRO 6000 Blackwell (CUDA)"
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.name = self.model = "yev3-35b-a3b"
+        self.url = os.environ.get("YEV3_BASE_URL", "http://127.0.0.1:8787/v1").rstrip("/") + "/chat/completions"

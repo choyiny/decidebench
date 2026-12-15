@@ -3,7 +3,7 @@
 #   tools/selfhosted/run.sh setup | <group>
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-GPU_SSH=$(grep '^GPU_SSH=' .env | cut -d= -f2-)
+GPU_SSH=${GPU_SSH:-$(grep '^GPU_SSH=' .env | cut -d= -f2-)}
 [ -n "$GPU_SSH" ] || { echo "set GPU_SSH=<user>@<host> in .env" >&2; exit 1; }
 IMAGE=$(grep '^GPU_IMAGE=' .env | cut -d= -f2- || true); IMAGE=${IMAGE:-vllm-node-tf5:latest}
 MEM=$(grep '^GPU_MEM_UTIL=' .env | cut -d= -f2- || true)
@@ -48,6 +48,7 @@ case $group in
   yev2qwenfp8) entries="yev2-qwen36-35b-a3b-fp8"; image=vllm/vllm-openai:v0.31.0; health="http://127.0.0.1:8783/health" ;;
   yev2qwennvfp4) entries="yev2-qwen36-35b-a3b-nvfp4"; image=vllm/vllm-openai:v0.31.0; health="http://127.0.0.1:8784/health" ;;
   yev2fp8ckpt) entries="yev2-35b-a3b-fp8"; image=vllm/vllm-openai:v0.31.0; health="http://127.0.0.1:8785/health" ;;
+  yev3-35b) entries="yev3-35b-a3b"; image=vllm/vllm-openai:v0.35.0; health="http://127.0.0.1:8787/health" ;;
   yev0-35b) entries="yev0-35b-a3b"; image=vllm/vllm-openai:v0.31.0; health="http://127.0.0.1:8786/health" ;;
   clef)    entries="clef-27b"; image=lmsysorg/sglang:dev-clef; health="http://127.0.0.1:30000/v1/models" ;;
   clefflash) entries="clef-flash-9b"; image=lmsysorg/sglang:dev-clef; health="http://127.0.0.1:30001/v1/models" ;;
