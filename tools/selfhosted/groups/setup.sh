@@ -27,6 +27,8 @@ snapshot_download('nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4', revision='ef1a
 snapshot_download('Cloudflare/clef-flash', revision='fb4417d31c1d0f9e7e77f1141b40aaede7491e00', local_dir='/work/clef-flash-model')
 snapshot_download('perplexity-ai/pplx-decider-v1.2', revision='cce0f3f80033e9d89d80831d5281fd72124aacce', local_dir='/work/pplx-model')
 snapshot_download('perplexity-ai/pplx-decider-flash-v1.2', revision='9ff7cf9838e59df461c276b7699d56b244d2af58', local_dir='/work/pplx-flash-model')
+snapshot_download('perplexity-ai/pplx-decider-v1.3', revision='1e8da83870a39a7213293b152d895c69ca8182e1', local_dir='/work/pplx13-model')
+snapshot_download('perplexity-ai/pplx-decider-flash-v1.3', revision='3df8d577c17facbdc995536bfb65785f1582a1e6', local_dir='/work/pplx-flash13-model')
 snapshot_download('openjev/OpenJev-Flash-9B', revision='b77b0fff67c77a76c16d4da50a66d2fdbc124fae', local_dir='/work/openjev-flash-model')
 snapshot_download('Qwen/Qwen3.5-9B', revision='c202236235762e1c871ad0ccb60c8ee5ba337b9a')
 PY

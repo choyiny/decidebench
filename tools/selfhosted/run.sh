@@ -56,6 +56,8 @@ case $group in
   clefflash) entries="clef-flash-9b"; image=lmsysorg/sglang:dev-clef; health="http://127.0.0.1:30001/v1/models" ;;
   pplx)    entries="pplx-decider"; image=vllm/vllm-openai:v0.31.0; health="http://127.0.0.1:8790/v1/models" ;;
   pplxflash) entries="pplx-decider-flash"; image=vllm/vllm-openai:v0.31.0; health="http://127.0.0.1:8791/v1/models" ;;
+  pplx13)  entries="pplx-decider-v1-3"; image=vllm/vllm-openai:v0.31.0; health="http://127.0.0.1:8792/v1/models" ;;
+  pplxflash13) entries="pplx-decider-flash-v1-3"; image=vllm/vllm-openai:v0.31.0; health="http://127.0.0.1:8793/v1/models" ;;
   openjevflash) entries="openjev-flash-9b"; image=vllm/vllm-openai:v0.29.0; health="http://127.0.0.1:8800/v1/version" ;;
   *) echo "unknown group $group" >&2; exit 1 ;;
 esac
