@@ -1,5 +1,5 @@
 """Open models that serve Jev's /v1/systemone protocol: Decider, Kev, JevK5, imajev, Julia-1, Jeff, GLiNER2, Nimble,
-Clef, Clef 2, pplx-decider and OpenJev."""
+Clef, Clef 2, Nemotron 3.5 Decision, pplx-decider and OpenJev."""
 
 from __future__ import annotations
 
@@ -132,6 +132,15 @@ class Clef2System(OpenJevSystem):
     endpoint = ("tools/clef2/serve.py (Cloudflare/clef-2@0fe0dd3, n-gram table on CPU, batched) "
                 "on an NVIDIA RTX PRO 6000 Blackwell (CUDA)")
     env_url, default_url = "CLEF2_BASE_URL", "http://127.0.0.1:30002/v1"
+
+
+class Nemotron35DecisionSystem(OpenJevSystem):
+    name = "nemotron-3-5-decision"
+    served_name = "nemotron-3.5-decision-8b"
+    label = "Nemotron 3.5 Decision 8B NVFP4 (self-hosted)"
+    endpoint = ("vLLM /v1/systemone (nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4@ef1a265) "
+                "on an NVIDIA RTX PRO 6000 Blackwell (CUDA)")
+    env_url, default_url = "NEMOTRON_BASE_URL", "http://127.0.0.1:8810/v1"
 
 
 class Clef27bSystem(OpenJevSystem):
