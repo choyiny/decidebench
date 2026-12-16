@@ -37,7 +37,7 @@ SHORT = {"tev": "TEV (self-hosted)", "jev": "Jev {version}", "jev-113": "Jev {ve
          "deepseek": "DeepSeek-V4-Flash", "deepseek-41": "DeepSeek-V4.1-Flash", "glm-flash": "GLM-5.3-Flash",
          "clm": "CLM-v0.1-8B", "laya-typed": "Laya typed-decisions", "decider-2b": "Decider-2B", "kev-4b": "Kev-4B",
          "decider-4b": "Decider-4B", "kev-9b": "Kev-9B", "jevk5": "JevK5", "imajev-4b": "imajev-4b", "yev0-4b": "yev0-4b", "yev1-4b": "yev1-4b", "yev3-35b-a3b": "yev3-35b", "yev2-35b-a3b": "yev2-35b", "yev2-35b-a3b-fp8": "yev2-35b FP8",
-         "clef-27b": "Clef 27B", "clef-flash-9b": "Clef-Flash 9B", "pplx-decider": "pplx-decider",
+         "clef-2": "Clef 2", "clef-27b": "Clef 27B", "clef-flash-9b": "Clef-Flash 9B", "pplx-decider": "pplx-decider",
          "pplx-decider-flash": "pplx-decider-flash", "openjev-flash-9b": "OpenJev Flash 9B",
          "julia-1": "Julia-1", "jeff-800m": "Jeff-0.8B", "jeff-2b": "Jeff-2B", "jeff-gemma4": "Jeff-Gemma4",
          "gliner-decide": "GLiNER2.5-Decide", "nimble-9b": "Nimble-9B",

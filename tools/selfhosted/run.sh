@@ -51,6 +51,7 @@ case $group in
   yev3-35b) entries="yev3-35b-a3b"; image=vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286; health="http://127.0.0.1:8787/health" ;;
   yev0-35b) entries="yev0-35b-a3b"; image=vllm/vllm-openai:v0.31.0; health="http://127.0.0.1:8786/health" ;;
   clef)    entries="clef-27b"; image=lmsysorg/sglang:dev-clef; health="http://127.0.0.1:30000/v1/models" ;;
+  clef2)   entries="clef-2"; image=vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286; health="http://127.0.0.1:30002/v1/models" ;;
   clefflash) entries="clef-flash-9b"; image=lmsysorg/sglang:dev-clef; health="http://127.0.0.1:30001/v1/models" ;;
   pplx)    entries="pplx-decider"; image=vllm/vllm-openai:v0.31.0; health="http://127.0.0.1:8790/v1/models" ;;
   pplxflash) entries="pplx-decider-flash"; image=vllm/vllm-openai:v0.31.0; health="http://127.0.0.1:8791/v1/models" ;;

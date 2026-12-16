@@ -1,5 +1,5 @@
 """Open models that serve Jev's /v1/systemone protocol: Decider, Kev, JevK5, imajev, Julia-1, Jeff, GLiNER2, Nimble,
-Clef, pplx-decider and OpenJev."""
+Clef, Clef 2, pplx-decider and OpenJev."""
 
 from __future__ import annotations
 
@@ -123,6 +123,15 @@ class Nimble9bSystem(OpenJevSystem):
     label = "Bespoke-Nimble-9B (self-hosted)"
     endpoint = "tools/nimble/serve.py (bespokelabs/Bespoke-Nimble-9B) on an NVIDIA RTX PRO 6000 Blackwell (CUDA)"
     env_url, default_url = "NIMBLE_BASE_URL", "http://127.0.0.1:8770/v1"
+
+
+class Clef2System(OpenJevSystem):
+    name = "clef-2"
+    served_name = "clef-2"
+    label = "Clef 2 (self-hosted)"
+    endpoint = ("tools/clef2/serve.py (Cloudflare/clef-2@0fe0dd3, n-gram table on CPU, batched) "
+                "on an NVIDIA RTX PRO 6000 Blackwell (CUDA)")
+    env_url, default_url = "CLEF2_BASE_URL", "http://127.0.0.1:30002/v1"
 
 
 class Clef27bSystem(OpenJevSystem):
