@@ -38,7 +38,7 @@ def test_space_defaults_to_v2_with_the_reference_and_gpu_pricing(tmp_path):
     assert [r["entry"] for r in rows["entries"]] == [e for e in ENTRIES if results_path(e, V2_RESULTS_DIR).exists()]
     opus = next(r for r in rows["entries"] if r["entry"] == "claude-opus-4-8")
     assert opus["kind"] == "chat LLM" and opus["company"] == "Anthropic" and opus["accuracy"] > 0.99
-    yev1 = next(r for r in rows["entries"] if r["entry"] == "yev1-4b")
-    assert yev1["hosting"] == "self-hosted" and "self-hosted cost" in yev1["frontier"] and 60 < yev1["cost_per_1m"] < 80
+    nemo = next(r for r in rows["entries"] if r["entry"] == "nemotron-3-5-decision")
+    assert nemo["hosting"] == "self-hosted" and "self-hosted cost" in nemo["frontier"] and 25 < nemo["cost_per_1m"] < 40
     html = (out / "index.html").read_text()
     assert 'load("v2")' in html and "leaderboard-v1.json" in html
