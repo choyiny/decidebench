@@ -40,6 +40,7 @@ SHORT = {"tev": "TEV (self-hosted)", "jev": "Jev {version}", "jev-113": "Jev {ve
          "clef-2": "Clef 2", "nemotron-3-5-decision": "Nemotron 3.5 Decision", "clef-27b": "Clef 27B", "clef-flash-9b": "Clef-Flash 9B", "pplx-decider": "pplx-decider", "pplx-decider-v1-3": "pplx-decider v1.3", "pplx-decider-flash-v1-3": "pplx-decider-flash v1.3",
          "pplx-decider-flash": "pplx-decider-flash", "openjev-flash-9b": "OpenJev Flash 9B",
          "julia-1": "Julia-1", "jeff-800m": "Jeff-0.8B", "jeff-2b": "Jeff-2B", "jeff-gemma4": "Jeff-Gemma4",
+         "tetractys-nano": "Tetractys Nano",
          "gliner-decide": "GLiNER2.5-Decide", "nimble-9b": "Nimble-9B",
          "claude-opus-4-8": "Claude Opus 4.8"}
 
