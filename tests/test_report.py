@@ -81,3 +81,23 @@ def test_hosting_names_the_gpu_a_self_hosted_run_used():
     assert hosting("drex-max", V2_RESULTS_DIR) == "🟠 API"
     assert hosting("yev1-4b", V2_RESULTS_DIR) == "🟢 self-hosted · RTX PRO 6000"
     assert (hosting("imajev-4b"), hosting("random")) == ("🟢 self-hosted · L4", "–")
+
+
+def test_cutoff_is_two_calendar_months_back():
+    import datetime as dt
+    from decidebench.report import cutoff
+    assert cutoff(dt.date(2026, 12, 17)) == dt.date(2026, 10, 17)
+    assert cutoff(dt.date(2027, 4, 30)) == dt.date(2027, 2, 28)
+    assert cutoff(dt.date(2027, 1, 5)) == dt.date(2026, 11, 5)
+
+
+def test_recent_keeps_new_systems_references_and_the_floor():
+    import datetime as dt
+    from decidebench.report import recent
+    specs = ["jev", "gemini-decision-2", "claude-opus-4-8", "random", "tev"]
+    assert recent(specs, dt.date(2026, 10, 17)) == ["gemini-decision-2", "claude-opus-4-8", "random"]
+
+
+def test_every_system_has_a_release_date():
+    from decidebench.registry import ENTRIES, RELEASED, info
+    assert sorted(e for e in ENTRIES if info(e).kind == "system") == sorted(RELEASED)
