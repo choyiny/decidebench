@@ -30,7 +30,7 @@ SANS, MONO = "'Geist', system-ui, sans-serif", "'Geist Mono', ui-monospace, mono
 FONTS = ("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1"
          "&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap")
 SHORT = {"tev": "TEV (self-hosted)", "jev": "Jev {version}", "jev-113": "Jev {version}", "jev-116": "Jev 1.16",
-         "clef": "Clef", "clef-flash": "Clef-Flash", "drex-max": "Drex Max", "drex-2": "Drex 2.0", "drex": "Drex 1.5",
+         "clef": "Clef", "clef-flash": "Clef-Flash", "drex-max-v2": "Drex Max 2", "drex-max-v1-2": "Drex Max 1.2", "drex-max": "Drex Max {version}", "drex-2": "Drex 2.0", "drex": "Drex 1.5",
          "reax-1": "REAX 1", "s1-pro": "s1-pro", "s1-fast": "s1-fast",
          "openai-decisions": "GPT-6 Luna (Decisions)",
          "gemini-decision-1": "Gemini Decision 1", "gemini-decision-2": "Gemini Decision 2", "ms-decision-1-1": "Microsoft-Decision-1.1", "liquid-d1-2": "d1.2", "liquid-d1-2-ultra": "d1.2-ultra",
