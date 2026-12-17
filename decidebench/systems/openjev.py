@@ -197,3 +197,21 @@ class OpenJevFlash9bSystem(OpenJevSystem):
     label = "OpenJev Flash 9B (self-hosted)"
     endpoint = "OpenJev helper/shim.py + vLLM 0.29 FP8 (openjev/OpenJev-Flash-9B@b77b0ff) on an NVIDIA RTX PRO 6000 Blackwell (CUDA)"
     env_url, default_url = "OPENJEV_FLASH_BASE_URL", "http://127.0.0.1:8800/v1"
+
+
+class TetractysNanoSystem(OpenJevSystem):
+    name = "tetractys-nano"
+    served_name = "tetractys-nano"
+    label = "Tetractys Nano (self-hosted)"
+    endpoint = (
+        "annul_nano_serve (nbKPS/Tetractys-Nano@269feab, BF16, C++20 Catalyst-CUDA) "
+        "on an NVIDIA RTX PRO 6000 Blackwell (CUDA)"
+    )
+    env_url, default_url = "TETRACTYS_BASE_URL", "http://127.0.0.1:8820/v1"
+
+    def __init__(self) -> None:
+        self.variant = "default"
+        self.model = self.served_name
+        self.url = os.environ.get(self.env_url, self.default_url).rstrip("/") + "/decide"
+        api_key = os.environ.get("TETRACTYS_API_KEY", "").strip()
+        self.headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}

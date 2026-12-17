@@ -10,6 +10,7 @@ command -v git >/dev/null || { apt-get update -qq && apt-get install -y -qq git 
 [ -d jevk5 ] || git clone -q https://github.com/allebee/jevk5.git; git -C jevk5 checkout -q 6c6522f
 [ -d yev ] || git clone -q https://github.com/xyspacedev/yev.git; git -C yev checkout -q 18ea421
 [ -d yev1 ] || git clone -q https://github.com/xyspacedev/yev.git yev1; git -C yev1 checkout -q e9fc4cb
+[ -d annul ] || git clone -q https://github.com/Kith-Precision-Services/annul.git annul; git -C annul checkout -q 3ae825a
 python3 - <<'PY'
 from huggingface_hub import snapshot_download
 snapshot_download('Mapika/decider-2b', revision='533964d', local_dir='/work/decider-model')
@@ -30,6 +31,7 @@ snapshot_download('perplexity-ai/pplx-decider-flash-v1.2', revision='9ff7cf9838e
 snapshot_download('perplexity-ai/pplx-decider-v1.3', revision='1e8da83870a39a7213293b152d895c69ca8182e1', local_dir='/work/pplx13-model')
 snapshot_download('perplexity-ai/pplx-decider-flash-v1.3', revision='3df8d577c17facbdc995536bfb65785f1582a1e6', local_dir='/work/pplx-flash13-model')
 snapshot_download('openjev/OpenJev-Flash-9B', revision='b77b0fff67c77a76c16d4da50a66d2fdbc124fae', local_dir='/work/openjev-flash-model')
+snapshot_download('nbKPS/Tetractys-Nano', revision='269feab4fcac396a7f5c5d49db5361c1c086634b', local_dir='/work/tetractys-nano-model')
 snapshot_download('Qwen/Qwen3.5-9B', revision='c202236235762e1c871ad0ccb60c8ee5ba337b9a')
 PY
 echo "setup ok: CLM $(git -C CLM rev-parse --short HEAD), laya $(git -C laya-upstream rev-parse --short HEAD), kev $(git -C kev rev-parse --short HEAD), imajev $(git -C imajev rev-parse --short HEAD), jevk5 $(git -C jevk5 rev-parse --short HEAD), yev $(git -C yev rev-parse --short HEAD), yev1 $(git -C yev1 rev-parse --short HEAD); decider-2b, decider-4b, JevK5, imajev-4b, Julia-1, GLiNER2.5-Decide, Nimble, yev0-4b, yev1-4b, Clef, Clef 2, Nemotron 3.5 Decision, Clef-Flash, pplx-decider, pplx-decider-flash, OpenJev-Flash-9B fetched"
