@@ -197,3 +197,17 @@ class OpenJevFlash9bSystem(OpenJevSystem):
     label = "OpenJev Flash 9B (self-hosted)"
     endpoint = "OpenJev helper/shim.py + vLLM 0.29 FP8 (openjev/OpenJev-Flash-9B@b77b0ff) on an NVIDIA RTX PRO 6000 Blackwell (CUDA)"
     env_url, default_url = "OPENJEV_FLASH_BASE_URL", "http://127.0.0.1:8800/v1"
+
+
+class ZeppelinV1System(OpenJevSystem):
+    name = "zeppelin-v1"
+    served_name = "zils-ai/zeppelin-v1"
+    label = "Zeppelin v1 (self-hosted)"
+    endpoint = ("serve_multimodal.py (zils-ai/zeppelin-v1@f343f44: 0.50 z3-weekly BF16 + 0.25 REAX-1.5-Pro part-k78 NVFP4 "
+                "+ 0.25 part-soup NVFP4) on an NVIDIA RTX PRO 6000 Blackwell (CUDA)")
+    env_url, default_url = "ZEPPELIN_V1_BASE_URL", "http://127.0.0.1:8825/v1"
+
+    def __init__(self, variant: str = "default") -> None:
+        super().__init__()
+        self.variant = variant
+        self.name = "zeppelin-v1" if variant == "default" else f"zeppelin-v1.{variant}"

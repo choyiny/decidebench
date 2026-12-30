@@ -59,6 +59,7 @@ case $group in
   pplx13)  entries="pplx-decider-v1-3"; image=vllm/vllm-openai:v0.31.0; health="http://127.0.0.1:8792/v1/models" ;;
   pplxflash13) entries="pplx-decider-flash-v1-3"; image=vllm/vllm-openai:v0.31.0; health="http://127.0.0.1:8793/v1/models" ;;
   openjevflash) entries="openjev-flash-9b"; image=vllm/vllm-openai:v0.29.0; health="http://127.0.0.1:8800/v1/version" ;;
+  zeppelin-v1) entries="zeppelin-v1 zeppelin-v1.zero_shot"; conc=1; image=nvidia/cuda:13.0.2-runtime-ubuntu24.04; health="http://127.0.0.1:8825/healthz" ;;
   *) echo "unknown group $group" >&2; exit 1 ;;
 esac
 IMAGE=${image:-$IMAGE}
