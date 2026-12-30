@@ -149,7 +149,7 @@ class DrexMaxSystem(DrexSystem):
 
 
 class DrexMax12System(DrexSystem):
-    """Drex Max v1.2 (25 Nov 2026), an in-place update of v1.1; every retired Drex id is now served by it."""
+    """Drex Max v1.2 (25 Nov 2026), an in-place update of v1.1; retired 19 Dec 2026, its id now answers as v2."""
 
     name = "drex-max-v1-2"
     model = "drex-max-v1.2"
