@@ -46,7 +46,7 @@ def test_random_baseline_is_deterministic_per_seed():
 def test_registry_lists_decision_models_then_references(monkeypatch):
     monkeypatch.setenv("TOGETHER_API_KEY", "x")
     assert ENTRIES == ("jev", "jev-116", "jev-113", "clef", "clef-flash", "drex-max", "drex-2", "drex", "reax-1", "s1-pro", "s1-fast", "openai-decisions", "gemini-decision-2", "gemini-decision-1", "ms-decision-1-1", "liquid-d1-2-ultra", "liquid-d1-2", "tev", "clef-2", "clef-27b", "nemotron-3-5-decision", "clef-flash-9b", "pplx-decider-v1-3", "pplx-decider", "pplx-decider-flash-v1-3", "pplx-decider-flash", "openjev-flash-9b", "imajev-4b", "yev0-4b", "yev1-4b", "yev3-35b-a3b", "yev2-35b-a3b", "yev2-35b-a3b-fp8", "decider-4b", "jevk5", "kev-4b", "kev-9b",
-                       "decider-2b", "laya-typed", "clm", "julia-1", "jeff-800m", "jeff-2b", "jeff-gemma4", "tetractys-nano",
+                       "decider-2b", "laya-typed", "clm", "julia-1", "jeff-800m", "jeff-2b", "jeff-gemma4", "tetractys-v4",
                        "gliner-decide", "nimble-9b", "claude-opus-4-8", "deepseek", "deepseek-41", "glm-flash", "random")
     assert info("deepseek").kind == "reference"
     with pytest.raises(ValueError):
