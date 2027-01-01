@@ -199,19 +199,17 @@ class OpenJevFlash9bSystem(OpenJevSystem):
     env_url, default_url = "OPENJEV_FLASH_BASE_URL", "http://127.0.0.1:8800/v1"
 
 
-class TetractysNanoSystem(OpenJevSystem):
-    name = "tetractys-nano"
-    served_name = "tetractys-nano"
-    label = "Tetractys Nano (self-hosted)"
+class TetractysV4System(OpenJevSystem):
+    name = "tetractys-v4"
+    served_name = "tetractys-v4"
+    label = "Tetractys v4 (self-hosted)"
     endpoint = (
-        "annul_nano_serve (nbKPS/Tetractys-Nano@269feab, BF16, C++20 Catalyst-CUDA) "
-        "on an NVIDIA RTX PRO 6000 Blackwell (CUDA)"
+        "annul_dory2_serve (nbKPS/Tetractys-v4-Loomed-FITQ2-GGUF, OpenMDW-1.1, C++20 Annul Apache-2.0)"
     )
-    env_url, default_url = "TETRACTYS_BASE_URL", "http://127.0.0.1:8820/v1"
+    env_url, default_url = "TETRACTYS_BASE_URL", "http://127.0.0.1:8190/v1"
 
     def __init__(self) -> None:
-        self.variant = "default"
-        self.model = self.served_name
-        self.url = os.environ.get(self.env_url, self.default_url).rstrip("/") + "/decide"
+        super().__init__()
         api_key = os.environ.get("TETRACTYS_API_KEY", "").strip()
-        self.headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+        if api_key:
+            self.headers = {"Authorization": f"Bearer {api_key}"}
