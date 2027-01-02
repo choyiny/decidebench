@@ -10,7 +10,7 @@ command -v git >/dev/null || { apt-get update -qq && apt-get install -y -qq git 
 [ -d jevk5 ] || git clone -q https://github.com/allebee/jevk5.git; git -C jevk5 checkout -q 6c6522f
 [ -d yev ] || git clone -q https://github.com/xyspacedev/yev.git; git -C yev checkout -q 18ea421
 [ -d yev1 ] || git clone -q https://github.com/xyspacedev/yev.git yev1; git -C yev1 checkout -q e9fc4cb
-[ -d annul ] || git clone -q https://github.com/Kith-Precision-Services/annul.git annul; git -C annul checkout -q 3fff70a72b4040096150e0abe17d1f1fece0c8e5
+[ -d annul ] || git clone -q https://github.com/Kith-Precision-Services/annul.git annul; git -C annul checkout -q 96d3b61a27ca83ff64b9cb20c1da8b164c8ce461
 python3 - <<'PY'
 from huggingface_hub import snapshot_download
 snapshot_download('Mapika/decider-2b', revision='533964d', local_dir='/work/decider-model')
