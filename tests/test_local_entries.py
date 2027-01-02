@@ -310,7 +310,11 @@ def test_tetractys_v4_uses_systemone_endpoint_and_optional_bearer(monkeypatch):
     monkeypatch.delenv("TETRACTYS_API_KEY", raising=False)
     s_local = get_system("tetractys-v4")
     assert (s_local.name, s_local.model, s_local.url, s_local.headers, s_local.examples_in) == (
-        "tetractys-v4", "tetractys-v4", "http://127.0.0.1:8190/v1/systemone", {}, "instructions"
+        "tetractys-v4",
+        "tetractys-v4",
+        "http://127.0.0.1:8190/v1/systemone",
+        {"x-session-id": "decidebench"},
+        "instructions",
     )
 
     monkeypatch.setenv("TETRACTYS_BASE_URL", "https://api.example.com/v1")
@@ -323,6 +327,7 @@ def test_tetractys_v4_uses_systemone_endpoint_and_optional_bearer(monkeypatch):
     def handler(request):
         seen["url"] = str(request.url)
         seen["auth"] = request.headers.get("authorization")
+        seen["session_id"] = request.headers.get("x-session-id")
         seen["body"] = json.loads(request.content)
         return httpx.Response(200, json={
             "answers": {"decision": {
@@ -341,6 +346,7 @@ def test_tetractys_v4_uses_systemone_endpoint_and_optional_bearer(monkeypatch):
     pred = asyncio.run(go())
     assert seen["url"] == "https://api.example.com/v1/systemone"
     assert seen["auth"] == "Bearer kps_test_key"
+    assert seen["session_id"] == "decidebench"
     assert shot.state in seen["body"]["questions"]["decision"]["instructions"]
     assert (pred.key, pred.provider, pred.input_tokens, pred.output_tokens) == ("duplicate_charge", "tetractys-v4", 64, 0)
     assert pred.probs["duplicate_charge"] == 0.91

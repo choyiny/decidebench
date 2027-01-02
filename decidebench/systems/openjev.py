@@ -211,5 +211,8 @@ class TetractysV4System(OpenJevSystem):
     def __init__(self) -> None:
         super().__init__()
         api_key = os.environ.get("TETRACTYS_API_KEY", "").strip()
+        # On our hosted endpoint this keeps what we send in memory for 300 seconds, so the worked examples
+        # a template's tickets share are read once. Without it, nothing is kept there.
+        self.headers = {**self.headers, "x-session-id": "decidebench"}
         if api_key:
-            self.headers = {"Authorization": f"Bearer {api_key}"}
+            self.headers["Authorization"] = f"Bearer {api_key}"
