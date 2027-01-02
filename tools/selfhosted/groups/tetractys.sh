@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tetractys v4 (nbKPS/Tetractys-v4-Loomed-FITQ2-GGUF@34579f6a, OpenMDW-1.1, zero PyTorch):
-# pure C++20 annul_dory2_serve (Kith-Precision-Services/annul@83b191aa, Apache-2.0) with Catalyst-CUDA on :8190.
+# pure C++20 annul_dory2_serve (Kith-Precision-Services/annul@3fff70a7, Apache-2.0) with Catalyst-CUDA on :8190.
 set -euo pipefail
 
 export PATH="/usr/local/cuda/bin:${PATH}"
